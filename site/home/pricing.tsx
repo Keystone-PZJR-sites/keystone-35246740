@@ -4,10 +4,10 @@ import { Button } from "@keystonepzjr/marketing-design-system/button";
 import type { ComposerState } from "@keystonepzjr/marketing-design-system/composer";
 import { Plans } from "@keystonepzjr/marketing-design-system/plans";
 import { useEffect, useRef } from "react";
+import { CREATE_ACCOUNT_URL } from "@/site/console";
 import { PLANS } from "./content";
 
 const PRICING_PROMPT = "How does Keystone pricing work?";
-const CREATE_ACCOUNT_URL = "https://go.keystone.app/create-account";
 
 // What each plan's button says: the plan's verb, and Keystone.
 const PLAN_CTA: Record<string, string> = {

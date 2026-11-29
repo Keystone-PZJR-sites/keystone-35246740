@@ -22,6 +22,9 @@ export function consoleUrl(path: string): string {
 /** Where a customer signs in. */
 export const LOGIN_URL = consoleUrl("/login");
 
+/** Where a visitor creates an account. */
+export const CREATE_ACCOUNT_URL = consoleUrl("/create-account");
+
 /** The console's own drawing of the move into it, served by the console so it draws the shell the
     console has now. */
 export const HANDOFF_SCRIPT = consoleUrl("/handoff.js");
