@@ -10,7 +10,7 @@ Keystone's marketing site, www.keystone.app: the homepage and the legal pages. I
 - `site/legal/`: Terms and Privacy are sor's markdown for Keystone's own business (`getCompanyInformation`), filled by `fill.ts`, which throws on a token it has no value for. Accessibility is in `documents.ts`.
 - `site/console.ts`: the only reader of `NEXT_PUBLIC_CONSOLE_URL`. `launch` opens the console's `/guest` with the prompt and the visitor (`analytics.carry`); the console's `/handoff.js`, once loaded, draws the move across.
 - `site/analytics.ts` and `site/consent/`: Keystone's product analytics (`@keystonepzjr/web-product-analytics`, the console's PostHog project), held to the consent bar's choice and sent through `/ingest` (`next.config.ts`).
-- `proxy.ts` is Next's middleware: the consent regime cookie and the Search Console verification file. `app/layout.tsx` places `KeystoneServices` (its customer-site PostHog off) and `CookieConsentModal`.
+- `proxy.ts` is Next's middleware: the consent regime cookie and the Search Console verification file. `app/layout.tsx` places `KeystoneServices` (its customer-site PostHog off) and `ConsentBar` (`site/consent/consent-bar.tsx`), the consent bar in the nav's pill, drawn here on the widgets' `useCookieConsent`.
 
 ## Rules
 

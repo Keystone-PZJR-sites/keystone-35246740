@@ -1,7 +1,7 @@
 "use client";
 
-import { CookieConsentModal } from "@keystone-sites/widgets/consent/CookieConsentModal";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { ConsentBar } from "./consent-bar";
 
 type Label = { long: string; short: string };
 
@@ -32,6 +32,6 @@ export function useCookieChoices(): { label: Label; open: () => void; panel: Rea
   return {
     label,
     open: () => setOpened(true),
-    panel: opened ? <CookieConsentModal forceOpen onClose={() => setOpened(false)} /> : null,
+    panel: opened ? <ConsentBar forceOpen onClose={() => setOpened(false)} /> : null,
   };
 }
