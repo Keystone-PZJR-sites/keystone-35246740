@@ -7,10 +7,11 @@ Keystone's marketing site, www.keystone.app: the homepage and the legal pages. I
 ## Where things are
 
 - `site/home/`: the homepage, a section to a `.tsx` and its `.css`. `home.css` imports the sheets in cascade order: a later sheet outranks an earlier one at the same weight. `content.ts` holds the words, the prompts and the plans.
+- `site/work/`: Our work (`/our-work`) and the case studies (`/case-studies/<slug>`), linked from nowhere on the site, not even the sitemap: a page is reached by its address alone (or `/gallery`, which opens the gallery). Each page's metadata says noindex; `robots.txt` must not disallow them, or crawlers never read it. `content.ts` holds the gallery, the studies and their words; `shell.tsx` is the nav and the foot both pages share; `work.css` places the parts.
 - `site/legal/`: Terms and Privacy are sor's markdown for Keystone's own business (`getCompanyInformation`), filled by `fill.ts`, which throws on a token it has no value for. Accessibility is in `documents.ts`.
 - `site/console.ts`: the only reader of `NEXT_PUBLIC_CONSOLE_URL`. `launch` opens the console's `/guest` with the prompt and the visitor (`analytics.carry`); the console's `/handoff.js`, once loaded, draws the move across.
 - `site/analytics.ts` and `site/consent/`: Keystone's product analytics (`@keystonepzjr/web-product-analytics`, the console's PostHog project), held to the consent bar's choice and sent through `/ingest` (`next.config.ts`).
-- `proxy.ts` is Next's middleware: the consent regime cookie and the Search Console verification file. `app/layout.tsx` places `KeystoneServices` (its customer-site PostHog off) and `ConsentBar` (`site/consent/consent-bar.tsx`), the consent bar in the nav's pill, drawn here on the widgets' `useCookieConsent`.
+- `proxy.ts` is Next's middleware: the consent regime cookie and the Search Console verification file. `app/layout.tsx` places `KeystoneServices` (its customer-site PostHog off) and `CookieConsentModal`.
 
 ## Rules
 

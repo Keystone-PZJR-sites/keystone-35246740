@@ -2,8 +2,8 @@ import "@/site/styles.css";
 import type { Metadata, Viewport } from "next";
 import { CONSENT_REGIME_BOOTSTRAP_SCRIPT } from "@keystone-sites/core/consent";
 import { KeystoneServices } from "@keystone-sites/services/services/KeystoneServices";
+import { CookieConsentModal } from "@keystone-sites/widgets/consent/CookieConsentModal";
 import { AnalyticsConsent } from "@/site/consent/analytics-consent";
-import { ConsentBar } from "@/site/consent/consent-bar";
 import { COPY } from "@/site/home/content";
 import { SITE_URL } from "@/site/site";
 
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <KeystoneServices posthog={false}>{children}</KeystoneServices>
-        <ConsentBar />
+        <CookieConsentModal />
         <AnalyticsConsent />
       </body>
     </html>

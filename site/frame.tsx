@@ -2,13 +2,8 @@ import { Nav } from "@keystonepzjr/marketing-design-system/nav";
 import type { ReactNode } from "react";
 import { LOGIN_URL } from "@/site/console";
 import { Lockup } from "@/site/lockup";
+import { LINKS } from "@/site/site";
 import "./frame.css";
-
-const LINKS = [
-  { label: "Platform", href: "/#platform" },
-  { label: "How it Works", href: "/#how" },
-  { label: "Pricing", href: "/#pricing" },
-];
 
 /** A page of the site's own beside the homepage: the nav, then one centred column with the title
     over what the page holds, and the site's lockup on ink at the foot. Over the title, the legal

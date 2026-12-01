@@ -25,6 +25,9 @@ pnpm preview           # OpenNext build + wrangler dev
 
 `/` · `/terms` · `/privacy-policy` · `/accessibility`
 
+Unlinked and kept out of search, reached only by their address: `/our-work` (`?gallery=N` opens
+the Nth site; `/gallery` redirects to the first) and `/case-studies/<slug>`.
+
 ## Deploy
 
 `main` deploys through `.github/workflows/deploy.yml`; `website-mod-**` branches upload a preview

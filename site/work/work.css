@@ -1,0 +1,294 @@
+/* Our work and the studies: where the Set's parts sit on the page. Their looks are the Set's. */
+.work {
+  /* The page's edge: a cell in from the window, or from the page's measure where the window is
+     wider than it. */
+  --work-edge: max(var(--u), calc((100% - var(--page)) / 2 + var(--u)));
+  /* Room between sections. */
+  --work-section: calc(var(--u) * 3);
+  /* Clear of the fixed nav, for a section scrolled to. */
+  --work-clear: calc(var(--u) * 2.5);
+}
+@media (max-width: 720px) {
+  .work {
+    --work-edge: calc(var(--u) * 0.5);
+    --work-section: calc(var(--u) * 2);
+  }
+}
+
+/* The fold: the line at the window's middle, the buttons under it. */
+.work-fold {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--u) * 0.5);
+  padding: calc(var(--u) * 5) var(--work-edge) var(--work-section);
+  text-align: center;
+}
+.work-fold__h1 {
+  max-width: 15em;
+  margin: 0;
+  text-wrap: balance;
+}
+.ks .work-fold__lead {
+  max-width: 34em;
+  margin: 0;
+  text-wrap: balance;
+}
+.work-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--u) * 0.4);
+  margin-top: calc(var(--u) * 0.5);
+}
+.work-actions--start {
+  justify-content: flex-start;
+}
+
+.work-section {
+  padding: 0 var(--work-edge) var(--work-section);
+  scroll-margin-top: var(--work-clear);
+}
+.work-head {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--u) * 0.4);
+  max-width: 40rem;
+  margin: 0 auto calc(var(--u) * 1.5);
+  text-align: center;
+}
+.work-head > * {
+  margin: 0;
+}
+.work-head .ks-button {
+  margin-top: calc(var(--u) * 0.3);
+}
+.work-studies {
+  display: grid;
+  gap: var(--u);
+}
+
+/* The foot: the line and the composer at the middle, the lockup under them. */
+.work-close {
+  padding-top: calc(var(--u) * 4);
+}
+.work-close__ask {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--u);
+  padding: 0 var(--work-edge) calc(var(--u) * 4);
+  text-align: center;
+}
+.work-close__title,
+.work-close__line {
+  max-width: 18em;
+  margin: 0;
+  text-wrap: balance;
+}
+/* The services in the line are badges at the line's size, which want room between lines. */
+.work-close__line {
+  max-width: 24em;
+  line-height: 1.5;
+}
+.work-composer {
+  width: min(100%, 40rem);
+  text-align: start;
+}
+.work-close :where(button, a, textarea):focus-visible {
+  outline-color: var(--text-paper);
+}
+@media (max-width: 720px) {
+  .work-close {
+    padding-top: calc(var(--u) * 2.5);
+  }
+  .work-close__ask {
+    padding-bottom: calc(var(--u) * 2.5);
+  }
+}
+
+/* A study: who they are beside their photograph, the figures, then the story with its contents in
+   a rail that stays beside it, and the next story. */
+.study {
+  padding-top: calc(var(--u) * 3.5);
+}
+.study-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: calc(var(--u) * 1.5);
+  align-items: center;
+  padding: 0 var(--work-edge) calc(var(--u) * 2);
+}
+.study-head__text {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--u) * 0.5);
+}
+.study-head__text > * {
+  margin: 0;
+}
+.study-head__h1 {
+  text-wrap: balance;
+}
+.study-head .ks-facts {
+  justify-self: stretch;
+  margin-top: calc(var(--u) * 0.3);
+}
+.study-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 0.2);
+  padding: 0;
+  list-style: none;
+}
+.study-head__shot {
+  display: grid;
+  aspect-ratio: 1;
+  padding: var(--u);
+}
+.study-head__photo {
+  width: 100%;
+  height: 100%;
+}
+
+.study-intro {
+  display: grid;
+  gap: calc(var(--u) * 0.5);
+  padding: 0 var(--work-edge) var(--work-section);
+}
+.study-intro > h2 {
+  margin: 0;
+}
+
+.study-body {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 6) minmax(0, 1fr);
+  gap: calc(var(--u) * 2);
+  padding: 0 var(--work-edge) var(--work-section);
+}
+.study-rail {
+  position: sticky;
+  top: var(--work-clear);
+  align-self: start;
+}
+.study-sections {
+  display: grid;
+  gap: var(--work-section);
+  max-width: 50rem;
+}
+.study-section {
+  display: grid;
+  gap: calc(var(--u) * 0.6);
+  scroll-margin-top: var(--work-clear);
+}
+.study-section > :where(h2, p) {
+  margin: 0;
+}
+.study-text {
+  max-width: 40rem;
+}
+.study-section > .ks-checks,
+.study-section > .ks-stats,
+.study-section > .ks-bars,
+.study-pair,
+.study-stack {
+  margin-top: calc(var(--u) * 0.4);
+}
+.study-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--u);
+  align-items: center;
+}
+.study-pair__photo {
+  aspect-ratio: 1;
+}
+.study-shift {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--u) * 0.5);
+}
+.study-shift__side {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--u) * 0.6);
+  padding: calc(var(--u) * 0.8);
+}
+.study-shift__side > * {
+  margin: 0;
+}
+/* The after's tag in its corner, so both titles sit on one line. */
+.study-shift__tag {
+  position: absolute;
+  top: calc(var(--u) * 0.8);
+  right: calc(var(--u) * 0.8);
+}
+.study-note {
+  max-width: 40rem;
+}
+.study-stack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--u) calc(var(--u) * 0.8);
+  padding: 0;
+  list-style: none;
+}
+.study-stack__cell {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: calc(var(--u) * 0.3);
+}
+.study-stack__cell > :where(h3, p) {
+  margin: 0;
+}
+.study-result__photo {
+  aspect-ratio: 8 / 5;
+  margin-bottom: calc(var(--u) * 0.4);
+}
+.study-section > .ks-quote {
+  margin-bottom: calc(var(--u) * 0.6);
+}
+.study-more {
+  display: grid;
+  gap: calc(var(--u) * 0.6);
+  padding: 0 var(--work-edge) var(--work-section);
+}
+.study-more > h2 {
+  margin: 0;
+}
+
+/* A tablet: the photograph under the headline, the rail gone (the sections read straight down). */
+@media (max-width: 960px) {
+  .study-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .study-head__shot {
+    aspect-ratio: 4 / 3;
+  }
+  .study-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .study-rail {
+    display: none;
+  }
+  .study-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .study {
+    padding-top: calc(var(--u) * 3);
+  }
+  .study-head__shot {
+    aspect-ratio: 1;
+    padding: calc(var(--u) * 0.5);
+  }
+  .study-pair,
+  .study-shift,
+  .study-stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .study-shift__side {
+    padding: calc(var(--u) * 0.6) calc(var(--u) * 0.5);
+  }
+}

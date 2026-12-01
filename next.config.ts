@@ -1,7 +1,15 @@
 import { INGEST_PATH, regionNamed } from "@keystonepzjr/web-product-analytics/regions";
 import type { NextConfig } from "next";
+import { realpathSync } from "node:fs";
+import path from "node:path";
+
+const designSystem = realpathSync("node_modules/@keystonepzjr/marketing-design-system");
 
 const nextConfig: NextConfig = {
+  // A design system linked from its checkout sits beside the site, outside the root Turbopack reads.
+  ...(designSystem.startsWith(process.cwd() + path.sep)
+    ? {}
+    : { turbopack: { root: path.dirname(process.cwd()) } }),
   // Cloudflare serves the images as they are.
   images: { unoptimized: true },
   async headers() {
@@ -15,6 +23,9 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
+  },
+  async redirects() {
+    return [{ source: "/gallery", destination: "/our-work?gallery=1", permanent: true }];
   },
   // Analytics reach PostHog through the site's own origin, where a blocker that drops PostHog's
   // hosts lets them through. PostHog's paths end in a slash Next must not take off.
