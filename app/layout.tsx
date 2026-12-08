@@ -1,4 +1,5 @@
 import "@/site/styles.css";
+import { preloadFonts } from "@keystonepzjr/marketing-design-system/fonts";
 import type { Metadata, Viewport } from "next";
 import { CONSENT_REGIME_BOOTSTRAP_SCRIPT } from "@keystone-sites/core/consent";
 import { KeystoneServices } from "@keystone-sites/services/services/KeystoneServices";
@@ -40,6 +41,7 @@ export const viewport: Viewport = { viewportFit: "cover" };
 /* The consent bootstrap stamps data-consent-regime on <html> before hydration, which React must not
  * treat as a mismatch. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  preloadFonts();
   return (
     <html lang="en" className="light" suppressHydrationWarning>
       <head>
