@@ -25,7 +25,13 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [{ source: "/gallery", destination: "/our-work?gallery=1", permanent: true }];
+    return [
+      { source: "/gallery", destination: "/our-work?gallery=1", permanent: true },
+      // The old site's pages, still linked from the console, sign-in screens, registrations and search.
+      { source: "/privacy", destination: "/privacy-policy", permanent: true },
+      { source: "/pricing/:path*", destination: "/#pricing", permanent: true },
+      { source: "/:page(company|contact|blog)/:path*", destination: "/", permanent: true },
+    ];
   },
   // Analytics reach PostHog through the site's own origin, where a blocker that drops PostHog's
   // hosts lets them through. PostHog's paths end in a slash Next must not take off.
