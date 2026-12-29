@@ -160,7 +160,7 @@ export const PLANS: readonly Plan[] = [
       "Websites up to 30 pages",
       "Search, AI and local SEO",
       "Weekly blog posts",
-      "AI chat, SMS and voice",
+      "AI chat and SMS",
       "A dedicated Growth Partner",
     ],
     featured: true,
