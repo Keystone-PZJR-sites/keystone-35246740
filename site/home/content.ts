@@ -144,7 +144,7 @@ export const PLANS: readonly Plan[] = [
     price: "$0",
     line: "Do it yourself and pay for what you use.",
     list: [
-      "Free credits to get started",
+      "Free usage to get started",
       "Build and edit your website by chat",
       "CRM and unified inbox",
       "Multi-channel marketing automation",
