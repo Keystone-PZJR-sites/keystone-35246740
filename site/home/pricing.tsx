@@ -9,14 +9,15 @@ import { PLANS } from "./content";
 
 const PRICING_PROMPT = "How does Keystone pricing work?";
 
-// What each plan's button says: the plan's verb, and Keystone.
+// What each plan's button says.
 const PLAN_CTA: Record<string, string> = {
-  Starter: "Start with Keystone",
+  Solo: "Try Keystone free",
   Growth: "Grow with Keystone",
   Scale: "Scale with Keystone",
+  Premier: "Lead with Keystone",
 };
 
-/** Pricing: the line over the three plans. Each plan's button goes to creating an account; the one
+/** Pricing: the line over the four plans. Each plan's button goes to creating an account; the one
     across from the line puts its question to the composer at the page's foot. The section pins once its foot reaches
     the window's foot (or its top the window's top, in a window taller than it), so the composer
     comes up over it. */
@@ -45,7 +46,7 @@ export function Pricing({ composer }: { composer: ComposerState }) {
       <div className="home-pricing__inner">
         <header className="home-pricing__head">
           <h2 id="home-pricing-title" className="ks-h2">
-            Simple plans, no contracts.
+            Go solo, or hire our Growth Team.
           </h2>
           <Button
             className="home-pricing__ask"

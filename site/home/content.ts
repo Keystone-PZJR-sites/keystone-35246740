@@ -140,23 +140,23 @@ export const WILDCARDS: readonly ComposerPrompt[] = [
 // The plans, each a short line to a bullet.
 export const PLANS: readonly Plan[] = [
   {
-    name: "Starter",
-    price: "$50",
-    line: "Small businesses ready to step up their online web presence.",
+    name: "Solo",
+    price: "$0",
+    line: "Do it yourself and pay for what you use.",
     list: [
-      "Custom website, up to 5 pages",
-      "Edit your site by chat",
-      "Keystone CRM included",
-      "Monthly SEO and Maps updates",
-      "24/7 support",
+      "Free credits to get started",
+      "Build and edit your website by chat",
+      "CRM and unified inbox",
+      "Multi-channel marketing automation",
+      "Integrate with existing tools",
     ],
   },
   {
     name: "Growth",
     price: "$300",
-    line: "Businesses ready to dominate their online competition.",
+    line: "Businesses ready to level up their online visibility.",
     list: [
-      "Everything in Starter, plus",
+      "Everything in Solo, plus",
       "Websites up to 30 pages",
       "Search, AI and local SEO",
       "Weekly blog posts",
@@ -168,14 +168,26 @@ export const PLANS: readonly Plan[] = [
   {
     name: "Scale",
     price: "$600",
-    line: "Businesses ready to grow as quickly as possible.",
+    line: "Businesses looking to automate their marketing, sales and operations.",
     list: [
       "Everything in Growth, plus",
-      "AI phone receptionist",
-      "Ad campaigns on Meta or Google",
       "Daily Instagram and Facebook posts",
+      "AI phone receptionist",
       "Custom integrations",
-      "Monthly strategy meetings",
     ],
+  },
+  {
+    name: "Premier",
+    price: "$1,000",
+    line: "Businesses looking to grow as quickly as possible.",
+    list: [
+      "Everything in Scale, plus",
+      "Ad campaigns on Facebook and Instagram",
+      "Ad images and copy made for you",
+      "Targeting and budgets managed for you",
+      "Automated lead follow-up and conversion",
+      "Advanced analytics and reporting",
+    ],
+    featured: true,
   },
 ];
