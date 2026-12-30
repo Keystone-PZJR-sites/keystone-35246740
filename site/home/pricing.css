@@ -41,13 +41,15 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
-/* Too narrow for four: two over two, a rule between the rows, whose grounds match. */
+/* Too narrow for four: two over two, the rows a cell apart, since their grounds match. */
 @media (min-width: 861px) and (max-width: 1100px) {
   .home-pricing .ks-plans {
     grid-template-columns: repeat(2, 1fr);
+    row-gap: var(--u);
+    background: none;
   }
-  .home-pricing .ks-plan:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
+  .home-pricing .ks-plan:not([data-featured]) {
+    background: var(--white);
   }
 }
 .home-pricing .ks-plan__price {
